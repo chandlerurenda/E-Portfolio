@@ -108,6 +108,7 @@ nav {
   color: #242424;
   text-decoration: none;
   font-weight: 700;
+  font-size: 18px;
 }
 
 .nav__link--anchor-primary {
@@ -428,7 +429,7 @@ position: relative;
 /* SMALL SMARTPHONES */
 
 @media (max-width: 480px) {
-    
-
-    
+    .nav__link:not(:last-child) {
+        display: none;
     }
+}
