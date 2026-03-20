@@ -29,7 +29,13 @@ p {
 
 a {
     text-decoration: none;
-    position: relative;}
+    position: relative;
+    transition: opactity all 0.3s ease;
+}
+
+i:hover {
+    opacity: 0.7;
+}
 
 .link__hover-effect:after {
     content:"";
@@ -133,7 +139,7 @@ nav {
 /* ABOUT ME SECTION */
 
 #about-me {
-    min-height: 100vh;
+    min-height: 75vh;
     display: flex;
     flex-direction: column;
 
@@ -156,6 +162,19 @@ nav {
     overflow: hidden;
     box-shadow: 0 8px 16px rgba(0,0,0,0.16);
     margin-bottom: 28px;
+    animation: animate-profile-picture 800ms 200ms backwards;
+}
+
+@keyframes animate-profile-picture {
+    0% {
+        transform: scale(0);
+    }
+    80% {
+        transform: scale(1.1) rotate(0deg);
+    }
+    100% {
+        transform: scale(1.0) rotate(0deg);
+    }
 }
 
 .about-me__picture {
@@ -168,12 +187,14 @@ nav {
 
 .about-me__info--title {
     margin-bottom: 16px;
+    animation: fade-up 650ms 400ms backwards;
 }
 
 .about-me__info--para {
     font-size: 20px;
     line-height: 1.5;
     margin-bottom: 28px;
+    animation: fade-up 650ms 600ms backwards;
 }
 
 .about-me__link {
@@ -181,6 +202,38 @@ nav {
     color: #242424;
     text-decoration: none;
     padding: 0 16px;
+}
+
+.about-me__links {
+    animation: fade-up 650ms 800ms backwards;
+}
+
+@keyframes fade-up {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.wave {
+    display: inline-block;
+    animation: animate-wave 750ms infinite ease-in-out;
+}
+
+@keyframes animate-wave {
+    0% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(30deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
 }
 
 .about-me__info {
@@ -195,16 +248,26 @@ nav {
     align-items: center;
 }
 
+.about-me__img--container {
+    flex: 1;
+    display: flex;
+    align-items: center; 
+}
+
 .about-me__img {
     width: 100%;
     max-width: 500px;
-    padding-top: 30px; 
+    padding-top: 30px;
+    animation: fade-in 1200ms 800ms backwards;
 }
 
-.about-me__img--container {
-    display: flex;
-    justify-content: center;
-    align-items: center; 
+@keyframes fade-in {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
 }
 
 /* TECH STACK*/
@@ -431,5 +494,32 @@ position: relative;
 @media (max-width: 480px) {
     .nav__link:not(:last-child) {
         display: none;
+    }
+
+    .project__description {
+        padding: 0;
+        left: 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    .project__description--para {
+        display: none;
+    }
+
+    .project__description--links {
+        display: flex;
+        justify-content: center;
+    }
+
+    .project__description--title {
+        line-height: 1;
+        text-align: center;
+        font-size: 32px;
+    }
+
+    .project__description--sub-title {
+        text-align: center;
+        margin: 16px 0;
     }
 }
